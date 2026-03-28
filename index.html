@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Búsqueda de Estudiantes — Memoización</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── Encabezado ──────────────────────────────────────────────────────── -->
+    <header>
+      <h1>Búsqueda de Estudiantes</h1>
+      <p class="subtitle">Demostración de Memoización y Optimización Incremental</p>
+    </header>
+
+    <!-- ── Buscador + selector de modo ────────────────────────────────────── -->
+    <section class="card">
+      <div class="search-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Escribe un nombre…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="btn-clear-cache" class="btn-clear">Limpiar cache</button>
+
+        <!-- Dropdown personalizado de modo -->
+        <div id="mode-dropdown" class="dropdown mode-unoptimized">
+          <button class="dropdown-trigger" id="dropdown-trigger">
+            <span id="dropdown-label">Sin optimización</span>
+            <svg class="dropdown-arrow" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="dropdown-menu" id="dropdown-menu">
+            <li class="dropdown-option active" data-value="unoptimized">Sin optimización</li>
+            <li class="dropdown-option"         data-value="optimized">Con memoización</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── Panel de estadísticas ────────────────────────────────────────────── -->
+    <section class="card">
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Tiempo</span>
+          <span id="stat-time" class="stat-value">—</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Resultados</span>
+          <span id="stat-count" class="stat-value">—</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Fuente</span>
+          <span id="stat-source" class="badge">—</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Cache</span>
+          <span id="stat-cache-size" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <p id="info-box" class="info-box"></p>
+
+    </section>
+
+    <!-- ── Lista de resultados ──────────────────────────────────────────────── -->
+    <section class="card">
+      <p class="results-header">Estudiantes encontrados</p>
+      <ul id="results-list" class="results-list"></ul>
+    </section>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
